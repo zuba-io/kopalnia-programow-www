@@ -1,0 +1,35 @@
+# Kopalnia Programów
+
+> Kopalnia Programów to jednoosobowa firma konsultingowa Stanisława Zuby, architekta i senior .NET developera z Rzeszowa (praca także zdalnie w całej Polsce). Zajmuje się architekturą, modernizacją starszych aplikacji .NET, platformą i wdrożeniami w Azure oraz konsultacjami. 22 lata doświadczenia z C# i .NET.
+
+Strona: https://kopalnia-programow.pl/ (jedna strona po polsku, bez formularza kontaktowego).
+
+## Usługi
+
+- **Architektura i przegląd systemu**: przegląd kodu, zależności i wydajności; decyzja „monolit czy mikroserwisy” i czy Kubernetes jest potrzebny; plan rozwoju z decyzjami na piśmie.
+- **Modernizacja starszych aplikacji**: stopniowe przejście z WinForms, WCF czy starego ASP.NET na nowoczesny .NET (.NET 10) i chmurę, bez zatrzymywania biznesu i bez przepisywania wszystkiego naraz; migracja danych i integracji.
+- **Platforma i wdrożenia**: Azure, AKS, Bicep, Azure DevOps; monitoring (Grafana, Prometheus, OpenTelemetry); tożsamość (Entra ID, Azure AD B2C).
+- **Wsparcie i konsultacje**: code review, konsultacje architektoniczne, diagnoza trudnych błędów i spadków wydajności, mentoring programistów.
+
+## Sposób pracy
+
+Kroki: rozmowa, przegląd, plan, realizacja (razem z zespołem klienta albo wsparcie w tle).
+
+Zasady: najpierw dziedzina (Domain-Driven Design), AI ukierunkowane przemyśleniem problemu, prostota przed modą, mierzalna stabilność (monitoring i alerty), decyzje na piśmie, rozwijanie działających systemów zamiast burzenia.
+
+## Doświadczenie
+
+- od 2022: platformy chmurowe i migracje z monolitu na mikroserwisy .NET i Angular w Kubernetesie (AKS); prowadzenie zespołu odpowiedzialnego za wspólne biblioteki, tożsamość, infrastrukturę jako kod i pipeline’y; integracje zdarzeniowe z systemami ERP.
+- 2015–2022: architekt systemu zarządzania uczelnią (C#, WinForms, WCF, DevExpress, NHibernate, MS SQL, Oracle, Azure).
+- 2009–2014: lider zespołu, systemy biznesowe na zamówienie (.NET, ASP.NET MVC, WinForms, WCF).
+- 2004–2009: oprogramowanie medyczne dla rynku USA (C#, .NET, Java, C++, J2EE), projekt międzynarodowy.
+
+Technologie: C#, .NET 10, ASP.NET Core, Entity Framework, REST, DDD, CQRS, Angular, TypeScript, Azure, AKS, Container Apps, Bicep, Azure DevOps, Service Bus, SQL Server, Oracle, OpenTelemetry.
+
+Wykształcenie: mgr inż., Politechnika Rzeszowska. Autor publikacji o praktycznych aspektach projektowania architektury systemu zarządzania uczelnią.
+
+## Kontakt
+
+- E-mail: stanislaw.zuba@kopalnia-programow.pl
+- LinkedIn: https://www.linkedin.com/in/stanislaw-zuba-6024a1a5/
+- Lokalizacja: Rzeszów, zdalnie w całej Polsce
