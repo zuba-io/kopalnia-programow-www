@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kopalnia Programów</title>
+<meta name="claude:search" content="Jednostronicowa strona wizytówka konsultanta .NET i Azure: architektura, modernizacja starszych systemów, platforma i wdrożenia, wsparcie. Biała strona z czarną typografią i czerwonym akcentem, w nagłówku ilustracja przekroju warstw skalnych opisanych jak warstwy systemu. Portfolio, landing page, strona freelancera.">
+<meta name="description" content="Architektura, modernizacja i wsparcie systemów .NET i Azure. Ponad 20 lat doświadczenia. Rzeszów i zdalnie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3E.b%7Bstroke:%230b0b0b%7D%40media (prefers-color-scheme:dark)%7B.b%7Bstroke:%23f2f2f2%7D%7D%3C/style%3E%3Cpath class='b' d='M13 14c-5 0-6 3-6 7v5c0 3-2 5-4 6 2 1 4 3 4 6v5c0 4 1 7 6 7M51 14c5 0 6 3 6 7v5c0 3 2 5 4 6-2 1-4 3-4 6v5c0 4-1 7-6 7' fill='none' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg transform='translate(14.5 13) scale(.55)' fill='none' stroke='%23e4002b' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M20 17h24l10 11-22 26-22-26z' stroke-width='4.2'/%3E%3Cpath d='M10 28h44M20 17l5 11 7-11 7 11 5-11M25 28l7 26 7-26' stroke-width='2.52'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#555,#a8a8a8);
+--line:light-dark(#0b0b0b,#f2f2f2);--soft:light-dark(#e6e6e6,#2a2a2a);--red:#e4002b;--redink:light-dark(#c40025,#ff4d68);
+--s1:light-dark(#d9d9d9,#3a3a3a);--s2:light-dark(#bdbdbd,#2f2f2f);--s3:light-dark(#9a9a9a,#262626);--s4:light-dark(#6e6e6e,#1d1d1d);--s5:light-dark(#3a3a3a,#151515);
+--lab:light-dark(#0b0b0b,#f2f2f2);--labx:light-dark(#fff,#f2f2f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px);letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.rule{border-top:6px solid var(--line)}
+/* nav */
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:18px max(5vw,16px);max-width:calc(1240px + 10vw);margin-inline:auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-stretch:112%;font-size:19px;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;padding-block:10px}
+.links a:hover{color:var(--redink)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:4px}
+.btn:hover{background:#b80022}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mut);margin-top:22px;max-width:34em}
+.who{margin-top:22px;font-weight:600}
+.who span{color:var(--mut);font-weight:400}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero svg{width:100%;height:auto;display:block}
+.hero svg text{font:600 15px Archivo,system-ui,sans-serif}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:6px solid var(--line)}
+.figs div{padding:22px 20px 4px 0;border-right:1px solid var(--soft)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(34px,4vw,52px);font-stretch:112%;font-weight:800;line-height:1}
+.figs span{display:block;color:var(--mut);margin-top:8px;font-size:15px}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div{border-right:0;border-bottom:1px solid var(--soft);padding-bottom:18px}}
+/* sections */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:40px}
+.head p{color:var(--mut);font-size:18px}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border-top:2px solid var(--line)}
+.svc{padding:26px 24px 30px 0;border-bottom:1px solid var(--soft)}
+.svc+.svc{padding-left:24px;border-left:1px solid var(--soft)}
+.svc .ic{width:44px;height:44px;margin-bottom:18px}
+.svc p{color:var(--mut);margin-top:10px}
+.svc ul{margin:14px 0 0;padding-left:18px}
+.svc li{margin-top:4px}
+@media(max-width:600px){.svc+.svc{padding-left:0;border-left:0}}
+.alt{background:light-dark(#f4f4f4,#161616)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+.step{background:var(--bg);padding:24px;border-top:6px solid var(--red)}
+.step h3{margin-bottom:10px}
+.step p{color:var(--mut)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 40px;margin-top:48px}
+.rules div{padding-top:14px;border-top:1px solid var(--soft)}
+.rules b{display:block;font-size:18px}
+.rules span{color:var(--mut)}
+/* timeline */
+.tl{border-top:2px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--soft)}
+.yr{font-size:clamp(30px,3.4vw,46px);font-weight:800;font-stretch:112%;line-height:1}
+.yr small{display:block;font-size:15px;font-weight:600;color:var(--mut);font-stretch:100%;margin-top:8px}
+.row p{color:var(--mut);margin-top:8px;max-width:46em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:14px;padding:3px 10px;border:1px solid var(--soft);border-radius:99px}
+.row.now .yr{color:var(--redink)}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);gap:10px}}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:56px}
+.stack h3{font-size:17px;margin-bottom:10px}
+/* about + contact */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+.about .txt p+p{margin-top:14px}
+.about .txt p{font-size:18px}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+.contact{background:var(--red);color:#fff}
+.contact h2{max-width:16em}
+.contact p{font-size:19px;margin-top:16px;max-width:36em}
+.cbox{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:34px;font-size:18px}
+.cbox div b{display:block;font-size:14px;font-weight:600;opacity:.85}
+.cbox div{font-weight:700}
+.contact .btn{background:#fff;color:#b80022}
+.contact .note{font-size:14px;opacity:.85;margin-top:18px}
+footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--mut);font-size:15px;max-width:calc(1240px + 10vw);margin-inline:auto}
+</style>
+</head>
+<body>
+
+<nav aria-label="Główna">
+  <a class="brand" href="#top" aria-label="Kopalnia Programów, początek strony">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 14c-5 0-6 3-6 7v5c0 3-2 5-4 6 2 1 4 3 4 6v5c0 4 1 7 6 7M51 14c5 0 6 3 6 7v5c0 3 2 5 4 6-2 1-4 3-4 6v5c0 4-1 7-6 7" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(14.5 13) scale(.55)" fill="none" stroke="#e4002b" stroke-linejoin="round" stroke-linecap="round"><path d="M20 17h24l10 11-22 26-22-26z" stroke-width="4.2"/><path d="M10 28h44M20 17l5 11 7-11 7 11 5-11M25 28l7 26 7-26" stroke-width="2.52"/></g></svg>
+    Kopalnia Programów
+  </a>
+  <div class="links">
+    <a href="#uslugi">Usługi</a>
+    <a href="#jak">Jak pracuję</a>
+    <a href="#doswiadczenie">Doświadczenie</a>
+  </div>
+  <a class="btn" href="#kontakt">Porozmawiajmy</a>
+</nav>
+
+<header class="band" id="top" style="padding-top:clamp(20px,3vw,48px)">
+  <div class="wrap hero">
+    <div>
+      <h1>Systemy .NET, które stoją na solidnych podstawach</h1>
+      <p class="lead">Projektuję architekturę, modernizuję starsze aplikacje i stawiam je stabilnie w Azure. Bez przekombinowania: tyle złożoności, ile naprawdę potrzeba, i ani warstwy więcej.</p>
+      <p class="who">Stanisław Zuba <span>· architekt i senior .NET · Rzeszów i zdalnie</span></p>
+      <div class="cta">
+        <a class="btn" href="#kontakt">Umów rozmowę</a>
+        <a class="btn ghost" href="#uslugi">Zobacz, w czym pomagam</a>
+      </div>
+    </div>
+    <svg viewBox="0 0 600 470" role="img" aria-label="Przekrój warstw skalnych opisanych jak warstwy systemu: interfejs, usługi, dane, platforma i fundamenty architektury, przecięte czerwoną żyłą kryształu">
+      <!-- system on the surface -->
+      <g>
+        <rect x="70" y="58" width="150" height="52" rx="4" fill="var(--ink)"/>
+        <rect x="236" y="30" width="110" height="80" rx="4" fill="var(--ink)"/>
+        <rect x="362" y="70" width="90" height="40" rx="4" fill="var(--ink)"/>
+        <g fill="var(--bg)" opacity=".9">
+          <rect x="86" y="74" width="28" height="8" rx="2"/><rect x="122" y="74" width="28" height="8" rx="2"/><rect x="158" y="74" width="28" height="8" rx="2"/>
+          <rect x="86" y="90" width="28" height="8" rx="2"/><rect x="122" y="90" width="28" height="8" rx="2"/>
+          <rect x="252" y="46" width="34" height="8" rx="2"/><rect x="294" y="46" width="34" height="8" rx="2"/>
+          <rect x="252" y="62" width="34" height="8" rx="2"/><rect x="294" y="62" width="34" height="8" rx="2"/>
+          <rect x="252" y="78" width="34" height="8" rx="2"/>
+          <rect x="376" y="84" width="26" height="8" rx="2"/><rect x="410" y="84" width="26" height="8" rx="2"/>
+        </g>
+        <rect x="297" y="78" width="10" height="8" rx="2" fill="var(--red)"/>
+        <path d="M145 58V44h146v-14M407 70V44h-70" fill="none" stroke="var(--mut)" stroke-width="2" stroke-dasharray="4 4"/>
+      </g>
+      <!-- strata -->
+      <path d="M0 112c120-10 230 8 360 0s180-10 240-4v62c-90-8-170 10-300 4S70 160 0 168z" fill="var(--s1)"/>
+      <path d="M0 168c70-8 170 10 300 6s210-12 300-4v66c-110-6-190 12-310 6S80 226 0 234z" fill="var(--s2)"/>
+      <path d="M0 234c80-8 170 12 290 6s200-10 310-4v70c-120-8-200 10-320 4S70 300 0 308z" fill="var(--s3)"/>
+      <path d="M0 308c70-6 160 10 280 4s210-8 320-2v72c-110-6-200 10-310 6S80 380 0 384z" fill="var(--s4)"/>
+      <path d="M0 384c80-4 180 10 290 6s210-8 310-2v82H0z" fill="var(--s5)"/>
+      <!-- vein -->
+      <path d="M455 112l18 70-22 58 26 70-14 74 20 86h-26l-16-84 12-74-24-70 20-58-16-72z" fill="var(--red)"/>
+      <path d="M459 112l14 70-12 0z M451 240l26 70h-12z M463 384l20 86h-10z" fill="#ff5a73" opacity=".9"/>
+      <!-- labels -->
+      <g>
+        <text x="24" y="146" fill="var(--lab)">Interfejs · Angular, ASP.NET MVC</text>
+        <text x="24" y="210" fill="var(--lab)">Usługi · .NET 10, DDD, REST</text>
+        <text x="24" y="278" fill="var(--lab)">Komunikacja · Service Bus, zdarzenia</text>
+        <text x="24" y="350" fill="var(--labx)">Platforma · Azure, AKS, IaC</text>
+        <text x="24" y="432" fill="var(--labx)" font-weight="800">Fundamenty · przemyślana architektura</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0" aria-label="W liczbach">
+  <div class="wrap figs">
+    <div><b>22 lata</b><span>z C# i .NET, od pierwszych wersji po .NET 10</span></div>
+    <div><b>DDD</b><span>kod, który mówi językiem Twojego biznesu</span></div>
+    <div><b>Duży ruch</b><span>systemy, które muszą działać pod obciążeniem, także w projektach międzynarodowych</span></div>
+    <div><b>WinForms → AKS</b><span>rozwijam to, co już działa, zamiast burzyć</span></div>
+  </div>
+</section>
+
+<section class="band rule" id="uslugi">
+  <div class="wrap">
+    <div class="head">
+      <h2>W czym mogę pomóc</h2>
+      <p>Dla firm, które mają system ważny dla biznesu i chcą, żeby działał przewidywalnie, dał się rozwijać i nie zależał od jednej osoby.</p>
+    </div>
+    <div class="grid" id="svc"></div>
+  </div>
+</section>
+
+<section class="band alt" id="jak">
+  <div class="wrap">
+    <div class="head">
+      <h2>Jak pracuję</h2>
+      <p>Z szacunkiem dla ludzi i dla tego, co już zbudowali. Małe, sprawdzalne kroki zamiast wielkiego przepisywania, a każda decyzja ma uzasadnienie, które zostaje u Ciebie.</p>
+    </div>
+    <div class="steps" id="steps"></div>
+    <div class="rules" id="rules"></div>
+  </div>
+</section>
+
+<section class="band" id="doswiadczenie">
+  <div class="wrap">
+    <div class="head">
+      <h2>Doświadczenie</h2>
+      <p>Ponad dwadzieścia lat przy systemach, które muszą działać, w tym w projektach międzynarodowych i obsługujących duży ruch.</p>
+    </div>
+    <div class="tl" id="tl"></div>
+    <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<section class="band rule">
+  <div class="wrap about">
+    <h2>Kilka słów o mnie</h2>
+    <div class="txt">
+      <p>Przez ponad dwadzieścia lat uczestniczyłem w wielu projektach, także międzynarodowych i obsługujących duży ruch: od oprogramowania medycznego dla rynku amerykańskiego, przez rozbudowane systemy biznesowe, po platformy mikroserwisowe w chmurze. Wielokrotnie prowadziłem przy tym zespoły.</p>
+      <p>Jestem pasjonatem DDD. Wierzę, że najwięcej daje dobra współpraca ludzi: wspólne przemyślenie problemu i uczciwe, analityczne szukanie rozwiązania skrojonego pod ten konkretny problem, a nie pod modę.</p>
+      <p>Z AI pracuję na co dzień i widzę, że najlepsze efekty daje wtedy, gdy jest dobrze ukierunkowane: kiedy wiadomo, jaki problem rozwiązujemy i dlaczego. Szybkie generowanie kodu bez zrozumienia problemu tylko przesuwa koszty w czasie.</p>
+      <p>Absolwent Politechniki Rzeszowskiej (mgr inż.). Autor publikacji o praktycznych aspektach projektowania architektury systemu zarządzania uczelnią.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontakt">
+  <div class="wrap">
+    <h2>Masz system, który powinien stać pewniej?</h2>
+    <p>Opisz krótko, co działa, a co uwiera. Odpowiem, czy i jak mogę pomóc, i zaproponuję pierwszy krok.</p>
+    <div class="cbox">
+      <div><b>E-mail</b><a href="mailto:stanislaw.zuba@kopalnia-programow.pl">stanislaw.zuba@kopalnia-programow.pl</a></div>
+      <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/stanislaw-zuba-6024a1a5/">linkedin.com/in/stanislaw-zuba-6024a1a5</a></div>
+      <div><b>Lokalizacja</b>Rzeszów · zdalnie w całej Polsce</div>
+    </div>
+    <div class="cta"><a class="btn" href="mailto:stanislaw.zuba@kopalnia-programow.pl?subject=Konsultacja">Napisz do mnie</a></div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2004–2026 Kopalnia Programów · Stanisław Zuba</span>
+  <a href="#top">Do góry</a>
+</footer>
+
+<script>
+{
+const ic={
+arch:'<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="30" width="36" height="8" rx="2" fill="var(--ink)"/><rect x="8" y="18" width="12" height="10" rx="2" fill="var(--ink)"/><rect x="24" y="18" width="12" height="10" rx="2" fill="var(--ink)"/><rect x="16" y="6" width="12" height="10" rx="2" fill="var(--red)"/></svg>',
+mod:'<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="10" width="16" height="24" rx="2" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="26" y="10" width="7" height="7" rx="1.5" fill="var(--ink)"/><rect x="35" y="10" width="7" height="7" rx="1.5" fill="var(--ink)"/><rect x="26" y="19" width="7" height="7" rx="1.5" fill="var(--red)"/><rect x="35" y="19" width="7" height="7" rx="1.5" fill="var(--ink)"/><rect x="26" y="28" width="7" height="7" rx="1.5" fill="var(--ink)"/></svg>',
+plat:'<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4l16 9v18l-16 9-16-9V13z" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="22" cy="22" r="6" fill="var(--red)"/></svg>',
+sup:'<svg class="ic" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 8h32v20H20l-8 8v-8H6z" fill="var(--ink)"/><path d="M14 18l5 5 11-10" fill="none" stroke="var(--red)" stroke-width="3.5"/></svg>'};
+const svc=[
+['arch','Architektura i przegląd systemu','Patrzę na system z zewnątrz i od środka, a potem mówię wprost, co jest solidne, co jest ryzykiem i co zrobić najpierw.',['przegląd kodu, zależności i wydajności','monolit czy mikroserwisy, i czy Kubernetes jest w ogóle potrzebny','plan rozwoju z decyzjami na piśmie']],
+['mod','Modernizacja starszych aplikacji','Stopniowe przejście z WinForms, WCF czy starego ASP.NET na nowoczesny .NET i chmurę, bez zatrzymywania biznesu i bez przepisywania wszystkiego naraz.',['wydzielanie modułów i usług krok po kroku','migracja danych i integracji','.NET 10, Angular, SQL Server']],
+['plat','Platforma i wdrożenia','Infrastruktura, która nie zaskakuje: powtarzalne wdrożenia, przejrzysty monitoring i rozsądne koszty chmury.',['Azure, AKS, Bicep, Azure DevOps','monitoring: Grafana, Prometheus, OpenTelemetry','tożsamość: Entra ID, Azure AD B2C']],
+['sup','Wsparcie i konsultacje','Doraźna pomoc albo stałe godziny doradcze dla zespołu, który chce mieć z kim przegadać trudne decyzje.',['code review i konsultacje architektoniczne','diagnoza trudnych błędów i spadków wydajności','mentoring programistów']]];
+document.getElementById('svc').innerHTML=svc.map(([k,t,d,l])=>`<div class="svc">${ic[k]}<h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const steps=[['Rozmowa','Opowiadasz, co działa, a co uwiera. Ustalamy, czy i w czym mogę realnie pomóc.'],['Przegląd','Poznaję kod, infrastrukturę i ludzi. Spisuję mocne strony i ryzyka.'],['Plan','Konkretne kroki z priorytetami, kosztem i uzasadnieniem każdej decyzji.'],['Realizacja','Wdrażam razem z Twoim zespołem albo wspieram go w tle, tak jak wolisz.']];
+document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<div class="step"><h3>${t}</h3><p>${d}</p></div>`).join('');
+const rules=[['Najpierw dziedzina','Zaczynam od zrozumienia biznesu i jego języka (DDD), dopiero potem dobieram technologię.'],['AI ukierunkowane','Korzystam z AI codziennie, ale kierunek wyznacza przemyślenie problemu, nie generator kodu.'],['Prostota przed modą','Nowa technologia musi rozwiązywać Twój problem, a nie zdobić CV.'],['Stabilność się mierzy','Monitoring i alerty mówią, czy system działa, zanim powiedzą to użytkownicy.'],['Decyzje na piśmie','Krótkie notatki architektoniczne, żeby wiedza nie wychodziła z firmy razem z ludźmi.'],['Rozwijać, nie burzyć','Działający system i ludzie, którzy go zbudowali, to wiedza i kapitał. Zmieniam stopniowo, a każdą zmianę da się bezpiecznie wycofać.']];
+document.getElementById('rules').innerHTML=rules.map(([t,d])=>`<div><b>${t}</b><span>${d}</span></div>`).join('');
+const tl=[['od 2022','dziś','Platformy chmurowe i migracje','Przenoszenie rozbudowanych systemów z monolitu na mikroserwisy .NET i Angular w Kubernetesie. Prowadzenie zespołu odpowiedzialnego za fundamenty: wspólne biblioteki, tożsamość, infrastrukturę jako kod, pipeline\'y i utrzymanie klastrów. Integracje zdarzeniowe z systemami ERP.',['.NET 10','Angular','AKS','Bicep','Azure DevOps','Service Bus','DDD','OpenTelemetry'],1],
+['2015–2022','architekt systemu','System zarządzania uczelnią','Projektowanie i rozwój dużego systemu dla szkolnictwa wyższego, rozwiązywanie złożonych problemów produkcyjnych, wejście w Azure.',['C#','WinForms','WCF','DevExpress','NHibernate','MS SQL','Oracle','Azure']],
+['2009–2014','lider zespołu','Systemy biznesowe na zamówienie','Prowadzenie zespołu, projektowanie i programowanie aplikacji desktopowych i webowych.',['.NET','ASP.NET MVC','WinForms','WCF','NHibernate','IIS']],
+['2004–2009','programista','Oprogramowanie medyczne dla rynku USA','Projekt międzynarodowy: rozwój i utrzymanie systemów dla szpitali i laboratoriów, w których błąd ma realne konsekwencje.',['C#','.NET','Java','C++','J2EE']]];
+document.getElementById('tl').innerHTML=tl.map(([y,r,t,d,g,n])=>`<div class="row${n?' now':''}"><div class="yr">${y}<small>${r}</small></div><div><h3>${t}</h3><p>${d}</p><div class="tags">${g.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
+const st=[['Backend','C#, .NET 10, ASP.NET Core, Entity Framework, REST, DDD, CQRS, outbox'],['Frontend','Angular, TypeScript, wcześniej WinForms i DevExpress'],['Chmura i DevOps','Azure, AKS, Container Apps, Bicep, Azure DevOps, Playwright w pipeline\'ach'],['Dane i integracje','SQL Server, Oracle, Service Bus, integracje z systemami ERP']];
+document.getElementById('stack').innerHTML=st.map(([t,d])=>`<div><h3>${t}</h3><p style="color:var(--mut)">${d}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
